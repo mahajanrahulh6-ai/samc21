@@ -1,0 +1,861 @@
+
+AtmelStart.elf:     file format elf32-littlearm
+
+Sections:
+Idx Name          Size      VMA       LMA       File off  Algn
+  0 .text         000004f4  00000000  00000000  00001000  2**2
+                  CONTENTS, ALLOC, LOAD, READONLY, CODE
+  1 .relocate     00000000  20000000  20000000  000014f4  2**0
+                  CONTENTS
+  2 .bss          00000020  20000000  20000000  00002000  2**2
+                  ALLOC
+  3 .stack        00002000  20000020  20000020  00002000  2**0
+                  ALLOC
+  4 .ARM.attributes 00000028  00000000  00000000  000014f4  2**0
+                  CONTENTS, READONLY
+  5 .comment      00000026  00000000  00000000  0000151c  2**0
+                  CONTENTS, READONLY
+  6 .debug_info   00004ad0  00000000  00000000  00001542  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+  7 .debug_abbrev 00001786  00000000  00000000  00006012  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+  8 .debug_aranges 00000270  00000000  00000000  00007798  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+  9 .debug_rnglists 0000026d  00000000  00000000  00007a08  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 10 .debug_macro  00004511  00000000  00000000  00007c75  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 11 .debug_line   00006574  00000000  00000000  0000c186  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 12 .debug_str    0008e197  00000000  00000000  000126fa  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 13 .debug_frame  000003d4  00000000  00000000  000a0894  2**2
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 14 .debug_loclists 00000c4b  00000000  00000000  000a0c68  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+
+Disassembly of section .text:
+
+00000000 <exception_table>:
+/**
+ * \brief Perform delay in us
+ */
+void delay_us(const uint16_t us)
+{
+	_delay_cycles(hardware, _get_cycles_for_us(us));
+   0:	20 20 00 20 59 01 00 00 55 01 00 00 55 01 00 00       . Y...U...U...
+	...
+	_DIVAS_CRITICAL_ENTER();
+	_divas_div(0, numerator, denominator);
+	res = _divas_result64();
+	_DIVAS_CRITICAL_LEAVE();
+	return res;
+}
+  2c:	55 01 00 00 00 00 00 00 00 00 00 00 55 01 00 00     U...........U...
+  3c:	55 01 00 00 55 01 00 00 55 01 00 00 55 01 00 00     U...U...U...U...
+  4c:	55 01 00 00 55 01 00 00 55 01 00 00 55 01 00 00     U...U...U...U...
+  5c:	55 01 00 00 55 01 00 00 55 01 00 00 55 01 00 00     U...U...U...U...
+  6c:	55 01 00 00 55 01 00 00 55 01 00 00 55 01 00 00     U...U...U...U...
+  7c:	55 01 00 00 55 01 00 00 55 01 00 00 55 01 00 00     U...U...U...U...
+  8c:	55 01 00 00 55 01 00 00 55 01 00 00 55 01 00 00     U...U...U...U...
+  9c:	55 01 00 00 55 01 00 00 55 01 00 00 55 01 00 00     U...U...U...U...
+  ac:	55 01 00 00 55 01 00 00 55 01 00 00 55 01 00 00     U...U...U...U...
+
+000000bc <deregister_tm_clones>:
+  bc:	4804      	ldr	r0, [pc, #16]	@ (d0 <deregister_tm_clones+0x14>)
+  be:	4b05      	ldr	r3, [pc, #20]	@ (d4 <deregister_tm_clones+0x18>)
+  c0:	b510      	push	{r4, lr}
+  c2:	4283      	cmp	r3, r0
+  c4:	d003      	beq.n	ce <deregister_tm_clones+0x12>
+  c6:	4b04      	ldr	r3, [pc, #16]	@ (d8 <deregister_tm_clones+0x1c>)
+  c8:	2b00      	cmp	r3, #0
+  ca:	d000      	beq.n	ce <deregister_tm_clones+0x12>
+  cc:	4798      	blx	r3
+  ce:	bd10      	pop	{r4, pc}
+  d0:	000004f4 	.word	0x000004f4
+  d4:	000004f4 	.word	0x000004f4
+  d8:	00000000 	.word	0x00000000
+
+000000dc <register_tm_clones>:
+  dc:	4806      	ldr	r0, [pc, #24]	@ (f8 <register_tm_clones+0x1c>)
+  de:	4907      	ldr	r1, [pc, #28]	@ (fc <register_tm_clones+0x20>)
+  e0:	1a09      	subs	r1, r1, r0
+  e2:	108b      	asrs	r3, r1, #2
+  e4:	0fc9      	lsrs	r1, r1, #31
+  e6:	18c9      	adds	r1, r1, r3
+  e8:	b510      	push	{r4, lr}
+  ea:	1049      	asrs	r1, r1, #1
+  ec:	d003      	beq.n	f6 <register_tm_clones+0x1a>
+  ee:	4b04      	ldr	r3, [pc, #16]	@ (100 <register_tm_clones+0x24>)
+  f0:	2b00      	cmp	r3, #0
+  f2:	d000      	beq.n	f6 <register_tm_clones+0x1a>
+  f4:	4798      	blx	r3
+  f6:	bd10      	pop	{r4, pc}
+  f8:	000004f4 	.word	0x000004f4
+  fc:	000004f4 	.word	0x000004f4
+ 100:	00000000 	.word	0x00000000
+
+00000104 <__do_global_dtors_aux>:
+ 104:	b510      	push	{r4, lr}
+ 106:	4c07      	ldr	r4, [pc, #28]	@ (124 <__do_global_dtors_aux+0x20>)
+ 108:	7823      	ldrb	r3, [r4, #0]
+ 10a:	2b00      	cmp	r3, #0
+ 10c:	d109      	bne.n	122 <__do_global_dtors_aux+0x1e>
+ 10e:	f7ff ffd5 	bl	bc <deregister_tm_clones>
+ 112:	4b05      	ldr	r3, [pc, #20]	@ (128 <__do_global_dtors_aux+0x24>)
+ 114:	2b00      	cmp	r3, #0
+ 116:	d002      	beq.n	11e <__do_global_dtors_aux+0x1a>
+ 118:	4804      	ldr	r0, [pc, #16]	@ (12c <__do_global_dtors_aux+0x28>)
+ 11a:	e000      	b.n	11e <__do_global_dtors_aux+0x1a>
+ 11c:	bf00      	nop
+ 11e:	2301      	movs	r3, #1
+ 120:	7023      	strb	r3, [r4, #0]
+ 122:	bd10      	pop	{r4, pc}
+ 124:	20000000 	.word	0x20000000
+ 128:	00000000 	.word	0x00000000
+ 12c:	000004f4 	.word	0x000004f4
+
+00000130 <frame_dummy>:
+ 130:	4b05      	ldr	r3, [pc, #20]	@ (148 <frame_dummy+0x18>)
+ 132:	b510      	push	{r4, lr}
+ 134:	2b00      	cmp	r3, #0
+ 136:	d003      	beq.n	140 <frame_dummy+0x10>
+ 138:	4904      	ldr	r1, [pc, #16]	@ (14c <frame_dummy+0x1c>)
+ 13a:	4805      	ldr	r0, [pc, #20]	@ (150 <frame_dummy+0x20>)
+ 13c:	e000      	b.n	140 <frame_dummy+0x10>
+ 13e:	bf00      	nop
+ 140:	f7ff ffcc 	bl	dc <register_tm_clones>
+ 144:	bd10      	pop	{r4, pc}
+ 146:	46c0      	nop			@ (mov r8, r8)
+ 148:	00000000 	.word	0x00000000
+ 14c:	20000004 	.word	0x20000004
+ 150:	000004f4 	.word	0x000004f4
+
+00000154 <Dummy_Handler>:
+/**
+ * \brief Default interrupt handler for unused IRQs.
+ */
+void Dummy_Handler(void)
+{
+	while (1) {
+ 154:	e7fe      	b.n	154 <Dummy_Handler>
+	...
+
+00000158 <Reset_Handler>:
+	if (pSrc != pDest) {
+ 158:	4913      	ldr	r1, [pc, #76]	@ (1a8 <Reset_Handler+0x50>)
+ 15a:	4814      	ldr	r0, [pc, #80]	@ (1ac <Reset_Handler+0x54>)
+{
+ 15c:	b510      	push	{r4, lr}
+	if (pSrc != pDest) {
+ 15e:	4281      	cmp	r1, r0
+ 160:	d00a      	beq.n	178 <Reset_Handler+0x20>
+			*pDest++ = *pSrc++;
+ 162:	4b13      	ldr	r3, [pc, #76]	@ (1b0 <Reset_Handler+0x58>)
+ 164:	1ec4      	subs	r4, r0, #3
+ 166:	2200      	movs	r2, #0
+ 168:	42a3      	cmp	r3, r4
+ 16a:	d303      	bcc.n	174 <Reset_Handler+0x1c>
+ 16c:	3303      	adds	r3, #3
+ 16e:	1a1a      	subs	r2, r3, r0
+ 170:	0892      	lsrs	r2, r2, #2
+ 172:	0092      	lsls	r2, r2, #2
+ 174:	4b0f      	ldr	r3, [pc, #60]	@ (1b4 <Reset_Handler+0x5c>)
+ 176:	4798      	blx	r3
+		*pDest++ = 0;
+ 178:	4b0f      	ldr	r3, [pc, #60]	@ (1b8 <Reset_Handler+0x60>)
+ 17a:	4910      	ldr	r1, [pc, #64]	@ (1bc <Reset_Handler+0x64>)
+ 17c:	2200      	movs	r2, #0
+ 17e:	4810      	ldr	r0, [pc, #64]	@ (1c0 <Reset_Handler+0x68>)
+ 180:	428b      	cmp	r3, r1
+ 182:	d303      	bcc.n	18c <Reset_Handler+0x34>
+ 184:	3303      	adds	r3, #3
+ 186:	1a1a      	subs	r2, r3, r0
+ 188:	0892      	lsrs	r2, r2, #2
+ 18a:	0092      	lsls	r2, r2, #2
+ 18c:	2100      	movs	r1, #0
+ 18e:	4b0d      	ldr	r3, [pc, #52]	@ (1c4 <Reset_Handler+0x6c>)
+ 190:	4798      	blx	r3
+	SCB->VTOR = ((uint32_t)pSrc & SCB_VTOR_TBLOFF_Msk);
+ 192:	22ff      	movs	r2, #255	@ 0xff
+ 194:	4b0c      	ldr	r3, [pc, #48]	@ (1c8 <Reset_Handler+0x70>)
+ 196:	4393      	bics	r3, r2
+ 198:	4a0c      	ldr	r2, [pc, #48]	@ (1cc <Reset_Handler+0x74>)
+ 19a:	6093      	str	r3, [r2, #8]
+	__libc_init_array();
+ 19c:	4b0c      	ldr	r3, [pc, #48]	@ (1d0 <Reset_Handler+0x78>)
+ 19e:	4798      	blx	r3
+	main();
+ 1a0:	4b0c      	ldr	r3, [pc, #48]	@ (1d4 <Reset_Handler+0x7c>)
+ 1a2:	4798      	blx	r3
+	while (1)
+ 1a4:	e7fe      	b.n	1a4 <Reset_Handler+0x4c>
+ 1a6:	46c0      	nop			@ (mov r8, r8)
+ 1a8:	000004f4 	.word	0x000004f4
+ 1ac:	20000000 	.word	0x20000000
+ 1b0:	20000000 	.word	0x20000000
+ 1b4:	00000449 	.word	0x00000449
+ 1b8:	20000020 	.word	0x20000020
+ 1bc:	1ffffffd 	.word	0x1ffffffd
+ 1c0:	20000000 	.word	0x20000000
+ 1c4:	000003a1 	.word	0x000003a1
+ 1c8:	00000000 	.word	0x00000000
+ 1cc:	e000ed00 	.word	0xe000ed00
+ 1d0:	00000359 	.word	0x00000359
+ 1d4:	000002c1 	.word	0x000002c1
+
+000001d8 <delay_ms>:
+/**
+ * \brief Perform delay in ms
+ */
+void delay_ms(const uint16_t ms)
+{
+	_delay_cycles(hardware, _get_cycles_for_ms(ms));
+ 1d8:	4b04      	ldr	r3, [pc, #16]	@ (1ec <delay_ms+0x14>)
+{
+ 1da:	b510      	push	{r4, lr}
+	_delay_cycles(hardware, _get_cycles_for_ms(ms));
+ 1dc:	681c      	ldr	r4, [r3, #0]
+ 1de:	4b04      	ldr	r3, [pc, #16]	@ (1f0 <delay_ms+0x18>)
+ 1e0:	4798      	blx	r3
+ 1e2:	0001      	movs	r1, r0
+ 1e4:	4b03      	ldr	r3, [pc, #12]	@ (1f4 <delay_ms+0x1c>)
+ 1e6:	0020      	movs	r0, r4
+ 1e8:	4798      	blx	r3
+}
+ 1ea:	bd10      	pop	{r4, pc}
+ 1ec:	2000001c 	.word	0x2000001c
+ 1f0:	00000271 	.word	0x00000271
+ 1f4:	0000028d 	.word	0x0000028d
+
+000001f8 <_oscctrl_init_sources>:
+}
+
+static inline void hri_oscctrl_write_OSC48MCTRL_reg(const void *const hw, hri_oscctrl_osc48mctrl_reg_t data)
+{
+	OSCCTRL_CRITICAL_SECTION_ENTER();
+	((Oscctrl *)hw)->OSC48MCTRL.reg = data;
+ 1f8:	2202      	movs	r2, #2
+ 1fa:	4b0b      	ldr	r3, [pc, #44]	@ (228 <_oscctrl_init_sources+0x30>)
+ 1fc:	751a      	strb	r2, [r3, #20]
+}
+
+static inline void hri_oscctrl_write_OSC48MDIV_reg(const void *const hw, hri_oscctrl_osc48mdiv_reg_t data)
+{
+	OSCCTRL_CRITICAL_SECTION_ENTER();
+	((Oscctrl *)hw)->OSC48MDIV.reg = data;
+ 1fe:	3209      	adds	r2, #9
+ 200:	755a      	strb	r2, [r3, #21]
+	while (((Oscctrl *)hw)->OSC48MSYNCBUSY.reg & reg) {
+ 202:	3a07      	subs	r2, #7
+ 204:	6999      	ldr	r1, [r3, #24]
+ 206:	4211      	tst	r1, r2
+ 208:	d1fc      	bne.n	204 <_oscctrl_init_sources+0xc>
+#if CONF_OSC48M_CONFIG == 1
+	hri_oscctrl_write_OSC48MCTRL_reg(hw,
+	                                 (CONF_OSC48M_RUNSTDBY << OSCCTRL_OSC48MCTRL_RUNSTDBY_Pos)
+	                                     | (CONF_OSC48M_ENABLE << OSCCTRL_OSC48MCTRL_ENABLE_Pos));
+	hri_oscctrl_write_OSC48MDIV_reg(hw, OSCCTRL_OSC48MDIV_DIV(CONF_OSC48M_DIV));
+	while (hri_oscctrl_get_OSC48MSYNCBUSY_OSC48MDIV_bit(hw))
+ 20a:	2204      	movs	r2, #4
+	return (((Oscctrl *)hw)->OSC48MSYNCBUSY.reg & OSCCTRL_OSC48MSYNCBUSY_OSC48MDIV)
+ 20c:	6999      	ldr	r1, [r3, #24]
+ 20e:	4211      	tst	r1, r2
+ 210:	d1fc      	bne.n	20c <_oscctrl_init_sources+0x14>
+}
+
+static inline void hri_oscctrl_write_OSC48MSTUP_reg(const void *const hw, hri_oscctrl_osc48mstup_reg_t data)
+{
+	OSCCTRL_CRITICAL_SECTION_ENTER();
+	((Oscctrl *)hw)->OSC48MSTUP.reg = data;
+ 212:	2207      	movs	r2, #7
+ 214:	759a      	strb	r2, [r3, #22]
+#endif
+#endif
+
+#if CONF_OSC48M_CONFIG == 1
+#if CONF_OSC48M_ENABLE == 1
+	while (!hri_oscctrl_get_STATUS_OSC48MRDY_bit(hw))
+ 216:	3209      	adds	r2, #9
+	return (((Oscctrl *)hw)->STATUS.reg & OSCCTRL_STATUS_OSC48MRDY) >> OSCCTRL_STATUS_OSC48MRDY_Pos;
+ 218:	68d9      	ldr	r1, [r3, #12]
+ 21a:	4211      	tst	r1, r2
+ 21c:	d0fc      	beq.n	218 <_oscctrl_init_sources+0x20>
+	((Oscctrl *)hw)->OSC48MCTRL.reg |= OSCCTRL_OSC48MCTRL_ONDEMAND;
+ 21e:	2180      	movs	r1, #128	@ 0x80
+ 220:	7d1a      	ldrb	r2, [r3, #20]
+ 222:	430a      	orrs	r2, r1
+ 224:	751a      	strb	r2, [r3, #20]
+#if CONF_OSC48M_ONDEMAND == 1
+	hri_oscctrl_set_OSC48MCTRL_ONDEMAND_bit(hw);
+#endif
+#endif
+	(void)hw;
+}
+ 226:	4770      	bx	lr
+ 228:	40001000 	.word	0x40001000
+
+0000022c <_oscctrl_init_referenced_generators>:
+#if CONF_DPLL_ONDEMAND == 1
+	hri_oscctrl_set_DPLLCTRLA_ONDEMAND_bit(hw);
+#endif
+#endif
+	(void)hw;
+}
+ 22c:	4770      	bx	lr
+	...
+
+00000230 <_init_chip>:
+}
+
+static inline void hri_nvmctrl_set_CTRLB_RWS_bf(const void *const hw, hri_nvmctrl_ctrlb_reg_t mask)
+{
+	NVMCTRL_CRITICAL_SECTION_ENTER();
+	((Nvmctrl *)hw)->CTRLB.reg |= NVMCTRL_CTRLB_RWS(mask);
+ 230:	4b08      	ldr	r3, [pc, #32]	@ (254 <_init_chip+0x24>)
+
+/**
+ * \brief Initialize the hardware abstraction layer
+ */
+void _init_chip(void)
+{
+ 232:	b510      	push	{r4, lr}
+ 234:	685a      	ldr	r2, [r3, #4]
+ 236:	605a      	str	r2, [r3, #4]
+	hri_nvmctrl_set_CTRLB_RWS_bf(NVMCTRL, CONF_NVM_WAIT_STATE);
+
+	_osc32kctrl_init_sources();
+ 238:	4b07      	ldr	r3, [pc, #28]	@ (258 <_init_chip+0x28>)
+ 23a:	4798      	blx	r3
+	_oscctrl_init_sources();
+ 23c:	4b07      	ldr	r3, [pc, #28]	@ (25c <_init_chip+0x2c>)
+ 23e:	4798      	blx	r3
+	_mclk_init();
+ 240:	4b07      	ldr	r3, [pc, #28]	@ (260 <_init_chip+0x30>)
+ 242:	4798      	blx	r3
+#if _GCLK_INIT_1ST
+	_gclk_init_generators_by_fref(_GCLK_INIT_1ST);
+#endif
+	_oscctrl_init_referenced_generators();
+ 244:	4b07      	ldr	r3, [pc, #28]	@ (264 <_init_chip+0x34>)
+ 246:	4798      	blx	r3
+	_gclk_init_generators_by_fref(_GCLK_INIT_LAST);
+ 248:	20ff      	movs	r0, #255	@ 0xff
+ 24a:	4b07      	ldr	r3, [pc, #28]	@ (268 <_init_chip+0x38>)
+ 24c:	4798      	blx	r3
+
+	_div_init();
+ 24e:	4b07      	ldr	r3, [pc, #28]	@ (26c <_init_chip+0x3c>)
+ 250:	4798      	blx	r3
+#endif
+
+#if (CONF_PORT_EVCTRL_PORT_0 | CONF_PORT_EVCTRL_PORT_1 | CONF_PORT_EVCTRL_PORT_2 | CONF_PORT_EVCTRL_PORT_3)
+	_port_event_init();
+#endif
+}
+ 252:	bd10      	pop	{r4, pc}
+ 254:	41004000 	.word	0x41004000
+ 258:	000002fd 	.word	0x000002fd
+ 25c:	000001f9 	.word	0x000001f9
+ 260:	00000295 	.word	0x00000295
+ 264:	0000022d 	.word	0x0000022d
+ 268:	000002a1 	.word	0x000002a1
+ 26c:	00000321 	.word	0x00000321
+
+00000270 <_get_cycles_for_ms>:
+{
+	switch (power) {
+	case 8:
+		return (ms * (freq / 100000) + 2) / 3 * 100;
+	case 7:
+		return (ms * (freq / 10000) + 2) / 3 * 10;
+ 270:	23c8      	movs	r3, #200	@ 0xc8
+ 272:	005b      	lsls	r3, r3, #1
+ 274:	4358      	muls	r0, r3
+
+/**
+ * \brief Retrieve the amount of cycles to delay for the given amount of ms
+ */
+uint32_t _get_cycles_for_ms(const uint16_t ms)
+{
+ 276:	b510      	push	{r4, lr}
+		return (ms * (freq / 10000) + 2) / 3 * 10;
+ 278:	4b03      	ldr	r3, [pc, #12]	@ (288 <_get_cycles_for_ms+0x18>)
+ 27a:	2103      	movs	r1, #3
+ 27c:	3002      	adds	r0, #2
+ 27e:	4798      	blx	r3
+ 280:	230a      	movs	r3, #10
+ 282:	4358      	muls	r0, r3
+	return _get_cycles_for_ms_internal(ms, CONF_CPU_FREQUENCY, CPU_FREQ_POWER);
+}
+ 284:	bd10      	pop	{r4, pc}
+ 286:	46c0      	nop			@ (mov r8, r8)
+ 288:	0000032f 	.word	0x0000032f
+
+0000028c <_delay_cycles>:
+{
+#ifndef _UNIT_TEST_
+	(void)hw;
+	(void)cycles;
+#if defined __GNUC__
+	__asm(".syntax unified\n"
+ 28c:	3901      	subs	r1, #1
+ 28e:	d8fd      	bhi.n	28c <_delay_cycles>
+	__asm("__delay:\n"
+	      "subs r1, r1, #1\n"
+	      "bhi __delay\n");
+#endif
+#endif
+}
+ 290:	4770      	bx	lr
+	...
+
+00000294 <_mclk_init>:
+}
+
+static inline void hri_mclk_write_CPUDIV_reg(const void *const hw, hri_mclk_cpudiv_reg_t data)
+{
+	MCLK_CRITICAL_SECTION_ENTER();
+	((Mclk *)hw)->CPUDIV.reg = data;
+ 294:	2201      	movs	r2, #1
+ 296:	4b01      	ldr	r3, [pc, #4]	@ (29c <_mclk_init+0x8>)
+ 298:	711a      	strb	r2, [r3, #4]
+ */
+void _mclk_init(void)
+{
+	void *hw = (void *)MCLK;
+	hri_mclk_write_CPUDIV_reg(hw, MCLK_CPUDIV_CPUDIV(CONF_MCLK_CPUDIV));
+}
+ 29a:	4770      	bx	lr
+ 29c:	40000800 	.word	0x40000800
+
+000002a0 <_gclk_init_generators_by_fref>:
+
+void _gclk_init_generators_by_fref(uint32_t bm)
+{
+
+#if CONF_GCLK_GENERATOR_0_CONFIG == 1
+	if (bm & (1ul << 0)) {
+ 2a0:	07c0      	lsls	r0, r0, #31
+ 2a2:	d506      	bpl.n	2b2 <_gclk_init_generators_by_fref+0x12>
+}
+
+static inline void hri_gclk_write_GENCTRL_reg(const void *const hw, uint8_t index, hri_gclk_genctrl_reg_t data)
+{
+	GCLK_CRITICAL_SECTION_ENTER();
+	((Gclk *)hw)->GENCTRL[index].reg = data;
+ 2a4:	4a03      	ldr	r2, [pc, #12]	@ (2b4 <_gclk_init_generators_by_fref+0x14>)
+ 2a6:	4b04      	ldr	r3, [pc, #16]	@ (2b8 <_gclk_init_generators_by_fref+0x18>)
+ 2a8:	621a      	str	r2, [r3, #32]
+	while (((Gclk *)hw)->SYNCBUSY.reg & reg) {
+ 2aa:	4a04      	ldr	r2, [pc, #16]	@ (2bc <_gclk_init_generators_by_fref+0x1c>)
+ 2ac:	6859      	ldr	r1, [r3, #4]
+ 2ae:	4211      	tst	r1, r2
+ 2b0:	d1fc      	bne.n	2ac <_gclk_init_generators_by_fref+0xc>
+		        | (CONF_GCLK_GEN_8_DIVSEL << GCLK_GENCTRL_DIVSEL_Pos) | (CONF_GCLK_GEN_8_OE << GCLK_GENCTRL_OE_Pos)
+		        | (CONF_GCLK_GEN_8_OOV << GCLK_GENCTRL_OOV_Pos) | (CONF_GCLK_GEN_8_IDC << GCLK_GENCTRL_IDC_Pos)
+		        | (CONF_GCLK_GENERATOR_8_CONFIG << GCLK_GENCTRL_GENEN_Pos) | CONF_GCLK_GEN_8_SOURCE);
+	}
+#endif
+}
+ 2b2:	4770      	bx	lr
+ 2b4:	00010106 	.word	0x00010106
+ 2b8:	40001c00 	.word	0x40001c00
+ 2bc:	000007fd 	.word	0x000007fd
+
+000002c0 <main>:
+#include "hal_gpio.h"
+
+#define LED_PIN   PIN_PA15
+
+int main(void)
+{
+ 2c0:	b570      	push	{r4, r5, r6, lr}
+    system_init();
+ 2c2:	4b0b      	ldr	r3, [pc, #44]	@ (2f0 <main+0x30>)
+ 2c4:	4798      	blx	r3
+	PORT_CRITICAL_SECTION_LEAVE();
+}
+
+static inline void hri_port_set_DIR_reg(const void *const hw, uint8_t submodule_index, hri_port_dir_reg_t mask)
+{
+	((Port *)hw)->Group[submodule_index].DIRSET.reg = mask;
+ 2c6:	24c0      	movs	r4, #192	@ 0xc0
+ 2c8:	2580      	movs	r5, #128	@ 0x80
+
+static inline void hri_port_write_WRCONFIG_reg(const void *const hw, uint8_t submodule_index,
+                                               hri_port_wrconfig_reg_t data)
+{
+	PORT_CRITICAL_SECTION_ENTER();
+	((Port *)hw)->Group[submodule_index].WRCONFIG.reg = data;
+ 2ca:	2382      	movs	r3, #130	@ 0x82
+ 2cc:	4a09      	ldr	r2, [pc, #36]	@ (2f4 <main+0x34>)
+	((Port *)hw)->Group[submodule_index].DIRSET.reg = mask;
+ 2ce:	05e4      	lsls	r4, r4, #23
+ 2d0:	022d      	lsls	r5, r5, #8
+	((Port *)hw)->Group[submodule_index].WRCONFIG.reg = data;
+ 2d2:	05db      	lsls	r3, r3, #23
+	((Port *)hw)->Group[submodule_index].DIRSET.reg = mask;
+ 2d4:	60a5      	str	r5, [r4, #8]
+	((Port *)hw)->Group[submodule_index].WRCONFIG.reg = data;
+ 2d6:	629a      	str	r2, [r3, #40]	@ 0x28
+ 2d8:	22c0      	movs	r2, #192	@ 0xc0
+    gpio_set_pin_level(LED_PIN, true);
+
+    while (1)
+    {
+        gpio_toggle_pin_level(LED_PIN);
+        delay_ms(500);
+ 2da:	26fa      	movs	r6, #250	@ 0xfa
+ 2dc:	0612      	lsls	r2, r2, #24
+ 2de:	629a      	str	r2, [r3, #40]	@ 0x28
+ 2e0:	0076      	lsls	r6, r6, #1
+	((Port *)hw)->Group[submodule_index].OUTSET.reg = mask;
+ 2e2:	61a5      	str	r5, [r4, #24]
+ 2e4:	0030      	movs	r0, r6
+ 2e6:	4b04      	ldr	r3, [pc, #16]	@ (2f8 <main+0x38>)
+	((Port *)hw)->Group[submodule_index].OUTTGL.reg = mask;
+ 2e8:	61e5      	str	r5, [r4, #28]
+ 2ea:	4798      	blx	r3
+    while (1)
+ 2ec:	e7fa      	b.n	2e4 <main+0x24>
+ 2ee:	46c0      	nop			@ (mov r8, r8)
+ 2f0:	00000315 	.word	0x00000315
+ 2f4:	40008000 	.word	0x40008000
+ 2f8:	000001d9 	.word	0x000001d9
+
+000002fc <_osc32kctrl_init_sources>:
+	calib = hri_osc32kctrl_read_OSCULP32K_CALIB_bf(hw);
+	hri_osc32kctrl_write_OSCULP32K_reg(hw,
+#if CONF_OSC32K_CALIB_ENABLE == 1
+	                                   OSC32KCTRL_OSCULP32K_CALIB(CONF_OSC32K_CALIB)
+#else
+	                                   OSC32KCTRL_OSCULP32K_CALIB(calib)
+ 2fc:	21f8      	movs	r1, #248	@ 0xf8
+}
+
+static inline hri_osc32kctrl_osculp32k_reg_t hri_osc32kctrl_read_OSCULP32K_CALIB_bf(const void *const hw)
+{
+	uint32_t tmp;
+	tmp = ((Osc32kctrl *)hw)->OSCULP32K.reg;
+ 2fe:	4b04      	ldr	r3, [pc, #16]	@ (310 <_osc32kctrl_init_sources+0x14>)
+ 300:	0149      	lsls	r1, r1, #5
+ 302:	69da      	ldr	r2, [r3, #28]
+ 304:	400a      	ands	r2, r1
+}
+
+static inline void hri_osc32kctrl_write_OSCULP32K_reg(const void *const hw, hri_osc32kctrl_osculp32k_reg_t data)
+{
+	OSC32KCTRL_CRITICAL_SECTION_ENTER();
+	((Osc32kctrl *)hw)->OSCULP32K.reg = data;
+ 306:	61da      	str	r2, [r3, #28]
+	((Osc32kctrl *)hw)->RTCCTRL.reg = data;
+ 308:	2201      	movs	r2, #1
+ 30a:	611a      	str	r2, [r3, #16]
+		;
+#endif
+#endif
+	hri_osc32kctrl_write_RTCCTRL_reg(hw, OSC32KCTRL_RTCCTRL_RTCSEL(CONF_RTCCTRL));
+	(void)calib;
+}
+ 30c:	4770      	bx	lr
+ 30e:	46c0      	nop			@ (mov r8, r8)
+ 310:	40001400 	.word	0x40001400
+
+00000314 <system_init>:
+#include <peripheral_clk_config.h>
+#include <utils.h>
+#include <hal_init.h>
+
+void system_init(void)
+{
+ 314:	b510      	push	{r4, lr}
+ * Currently the following initialization functions are supported:
+ *  - System clock initialization
+ */
+static inline void init_mcu(void)
+{
+	_init_chip();
+ 316:	4b01      	ldr	r3, [pc, #4]	@ (31c <system_init+0x8>)
+ 318:	4798      	blx	r3
+	init_mcu();
+}
+ 31a:	bd10      	pop	{r4, pc}
+ 31c:	00000231 	.word	0x00000231
+
+00000320 <_div_init>:
+
+static inline void hri_divas_write_CTRLA_DLZ_bit(const void *const hw, bool value)
+{
+	uint8_t tmp;
+	DIVAS_CRITICAL_SECTION_ENTER();
+	tmp = ((Divas *)hw)->CTRLA.reg;
+ 320:	2290      	movs	r2, #144	@ 0x90
+	tmp &= ~DIVAS_CTRLA_DLZ;
+ 322:	2102      	movs	r1, #2
+	tmp = ((Divas *)hw)->CTRLA.reg;
+ 324:	05d2      	lsls	r2, r2, #23
+ 326:	7813      	ldrb	r3, [r2, #0]
+	tmp &= ~DIVAS_CTRLA_DLZ;
+ 328:	438b      	bics	r3, r1
+	tmp |= value << DIVAS_CTRLA_DLZ_Pos;
+	((Divas *)hw)->CTRLA.reg = tmp;
+ 32a:	7013      	strb	r3, [r2, #0]
+}
+ 32c:	4770      	bx	lr
+
+0000032e <__aeabi_uidiv>:
+{
+ 32e:	b513      	push	{r0, r1, r4, lr}
+ */
+__STATIC_FORCEINLINE uint32_t __get_PRIMASK(void)
+{
+  uint32_t result;
+
+  __ASM volatile ("MRS %0, primask" : "=r" (result) :: "memory");
+ 330:	f3ef 8310 	mrs	r3, PRIMASK
+	_DIVAS_CRITICAL_ENTER();
+ 334:	9301      	str	r3, [sp, #4]
+  __ASM volatile ("cpsid i" : : : "memory");
+ 336:	b672      	cpsid	i
+	DIVAS->CTRLA.bit.SIGNED = s;
+ 338:	2390      	movs	r3, #144	@ 0x90
+ 33a:	2401      	movs	r4, #1
+ 33c:	05db      	lsls	r3, r3, #23
+ 33e:	781a      	ldrb	r2, [r3, #0]
+ 340:	43a2      	bics	r2, r4
+ 342:	701a      	strb	r2, [r3, #0]
+	DIVAS->DIVIDEND.reg     = n;
+ 344:	6098      	str	r0, [r3, #8]
+	DIVAS->DIVISOR.reg      = d;
+ 346:	60d9      	str	r1, [r3, #12]
+	while (DIVAS->STATUS.bit.BUSY) {
+ 348:	791a      	ldrb	r2, [r3, #4]
+ 34a:	07d2      	lsls	r2, r2, #31
+ 34c:	d4fc      	bmi.n	348 <__aeabi_uidiv+0x1a>
+	res = _divas_result32();
+ 34e:	6918      	ldr	r0, [r3, #16]
+	_DIVAS_CRITICAL_LEAVE();
+ 350:	9b01      	ldr	r3, [sp, #4]
+  \details Assigns the given value to the Priority Mask Register.
+  \param [in]    priMask  Priority Mask
+ */
+__STATIC_FORCEINLINE void __set_PRIMASK(uint32_t priMask)
+{
+  __ASM volatile ("MSR primask, %0" : : "r" (priMask) : "memory");
+ 352:	f383 8810 	msr	PRIMASK, r3
+}
+ 356:	bd16      	pop	{r1, r2, r4, pc}
+
+00000358 <__libc_init_array>:
+ 358:	b570      	push	{r4, r5, r6, lr}
+ 35a:	4b0d      	ldr	r3, [pc, #52]	@ (390 <__libc_init_array+0x38>)
+ 35c:	4d0d      	ldr	r5, [pc, #52]	@ (394 <__libc_init_array+0x3c>)
+ 35e:	1b5e      	subs	r6, r3, r5
+ 360:	10b6      	asrs	r6, r6, #2
+ 362:	42ab      	cmp	r3, r5
+ 364:	d005      	beq.n	372 <__libc_init_array+0x1a>
+ 366:	2400      	movs	r4, #0
+ 368:	cd08      	ldmia	r5!, {r3}
+ 36a:	3401      	adds	r4, #1
+ 36c:	4798      	blx	r3
+ 36e:	42a6      	cmp	r6, r4
+ 370:	d8fa      	bhi.n	368 <__libc_init_array+0x10>
+ 372:	f000 f8af 	bl	4d4 <_init>
+ 376:	4b08      	ldr	r3, [pc, #32]	@ (398 <__libc_init_array+0x40>)
+ 378:	4d08      	ldr	r5, [pc, #32]	@ (39c <__libc_init_array+0x44>)
+ 37a:	1b5e      	subs	r6, r3, r5
+ 37c:	10b6      	asrs	r6, r6, #2
+ 37e:	42ab      	cmp	r3, r5
+ 380:	d005      	beq.n	38e <__libc_init_array+0x36>
+ 382:	2400      	movs	r4, #0
+ 384:	cd08      	ldmia	r5!, {r3}
+ 386:	3401      	adds	r4, #1
+ 388:	4798      	blx	r3
+ 38a:	42a6      	cmp	r6, r4
+ 38c:	d8fa      	bhi.n	384 <__libc_init_array+0x2c>
+ 38e:	bd70      	pop	{r4, r5, r6, pc}
+ 390:	000004e0 	.word	0x000004e0
+ 394:	000004e0 	.word	0x000004e0
+ 398:	000004e4 	.word	0x000004e4
+ 39c:	000004e0 	.word	0x000004e0
+
+000003a0 <memset>:
+ 3a0:	b5f0      	push	{r4, r5, r6, r7, lr}
+ 3a2:	0005      	movs	r5, r0
+ 3a4:	0783      	lsls	r3, r0, #30
+ 3a6:	d049      	beq.n	43c <memset+0x9c>
+ 3a8:	1e54      	subs	r4, r2, #1
+ 3aa:	2a00      	cmp	r2, #0
+ 3ac:	d045      	beq.n	43a <memset+0x9a>
+ 3ae:	0003      	movs	r3, r0
+ 3b0:	2603      	movs	r6, #3
+ 3b2:	b2ca      	uxtb	r2, r1
+ 3b4:	e002      	b.n	3bc <memset+0x1c>
+ 3b6:	3501      	adds	r5, #1
+ 3b8:	3c01      	subs	r4, #1
+ 3ba:	d33e      	bcc.n	43a <memset+0x9a>
+ 3bc:	3301      	adds	r3, #1
+ 3be:	702a      	strb	r2, [r5, #0]
+ 3c0:	4233      	tst	r3, r6
+ 3c2:	d1f8      	bne.n	3b6 <memset+0x16>
+ 3c4:	2c03      	cmp	r4, #3
+ 3c6:	d930      	bls.n	42a <memset+0x8a>
+ 3c8:	22ff      	movs	r2, #255	@ 0xff
+ 3ca:	400a      	ands	r2, r1
+ 3cc:	0215      	lsls	r5, r2, #8
+ 3ce:	18ad      	adds	r5, r5, r2
+ 3d0:	042a      	lsls	r2, r5, #16
+ 3d2:	18ad      	adds	r5, r5, r2
+ 3d4:	2c0f      	cmp	r4, #15
+ 3d6:	d934      	bls.n	442 <memset+0xa2>
+ 3d8:	0027      	movs	r7, r4
+ 3da:	3f10      	subs	r7, #16
+ 3dc:	093f      	lsrs	r7, r7, #4
+ 3de:	013e      	lsls	r6, r7, #4
+ 3e0:	46b4      	mov	ip, r6
+ 3e2:	001e      	movs	r6, r3
+ 3e4:	001a      	movs	r2, r3
+ 3e6:	3610      	adds	r6, #16
+ 3e8:	4466      	add	r6, ip
+ 3ea:	6015      	str	r5, [r2, #0]
+ 3ec:	6055      	str	r5, [r2, #4]
+ 3ee:	6095      	str	r5, [r2, #8]
+ 3f0:	60d5      	str	r5, [r2, #12]
+ 3f2:	3210      	adds	r2, #16
+ 3f4:	4296      	cmp	r6, r2
+ 3f6:	d1f8      	bne.n	3ea <memset+0x4a>
+ 3f8:	3701      	adds	r7, #1
+ 3fa:	013f      	lsls	r7, r7, #4
+ 3fc:	19db      	adds	r3, r3, r7
+ 3fe:	270f      	movs	r7, #15
+ 400:	220c      	movs	r2, #12
+ 402:	4027      	ands	r7, r4
+ 404:	4022      	ands	r2, r4
+ 406:	003c      	movs	r4, r7
+ 408:	2a00      	cmp	r2, #0
+ 40a:	d00e      	beq.n	42a <memset+0x8a>
+ 40c:	1f3e      	subs	r6, r7, #4
+ 40e:	08b6      	lsrs	r6, r6, #2
+ 410:	00b4      	lsls	r4, r6, #2
+ 412:	46a4      	mov	ip, r4
+ 414:	001a      	movs	r2, r3
+ 416:	1d1c      	adds	r4, r3, #4
+ 418:	4464      	add	r4, ip
+ 41a:	c220      	stmia	r2!, {r5}
+ 41c:	42a2      	cmp	r2, r4
+ 41e:	d1fc      	bne.n	41a <memset+0x7a>
+ 420:	2403      	movs	r4, #3
+ 422:	3601      	adds	r6, #1
+ 424:	00b6      	lsls	r6, r6, #2
+ 426:	199b      	adds	r3, r3, r6
+ 428:	403c      	ands	r4, r7
+ 42a:	2c00      	cmp	r4, #0
+ 42c:	d005      	beq.n	43a <memset+0x9a>
+ 42e:	b2c9      	uxtb	r1, r1
+ 430:	191c      	adds	r4, r3, r4
+ 432:	7019      	strb	r1, [r3, #0]
+ 434:	3301      	adds	r3, #1
+ 436:	429c      	cmp	r4, r3
+ 438:	d1fb      	bne.n	432 <memset+0x92>
+ 43a:	bdf0      	pop	{r4, r5, r6, r7, pc}
+ 43c:	0003      	movs	r3, r0
+ 43e:	0014      	movs	r4, r2
+ 440:	e7c0      	b.n	3c4 <memset+0x24>
+ 442:	0027      	movs	r7, r4
+ 444:	e7e2      	b.n	40c <memset+0x6c>
+ 446:	46c0      	nop			@ (mov r8, r8)
+
+00000448 <memcpy>:
+ 448:	b5f0      	push	{r4, r5, r6, r7, lr}
+ 44a:	0005      	movs	r5, r0
+ 44c:	2a0f      	cmp	r2, #15
+ 44e:	d931      	bls.n	4b4 <memcpy+0x6c>
+ 450:	2703      	movs	r7, #3
+ 452:	003e      	movs	r6, r7
+ 454:	430d      	orrs	r5, r1
+ 456:	000c      	movs	r4, r1
+ 458:	0003      	movs	r3, r0
+ 45a:	402e      	ands	r6, r5
+ 45c:	422f      	tst	r7, r5
+ 45e:	d134      	bne.n	4ca <memcpy+0x82>
+ 460:	0015      	movs	r5, r2
+ 462:	3d10      	subs	r5, #16
+ 464:	092d      	lsrs	r5, r5, #4
+ 466:	46ac      	mov	ip, r5
+ 468:	012f      	lsls	r7, r5, #4
+ 46a:	183f      	adds	r7, r7, r0
+ 46c:	6865      	ldr	r5, [r4, #4]
+ 46e:	605d      	str	r5, [r3, #4]
+ 470:	68a5      	ldr	r5, [r4, #8]
+ 472:	609d      	str	r5, [r3, #8]
+ 474:	68e5      	ldr	r5, [r4, #12]
+ 476:	60dd      	str	r5, [r3, #12]
+ 478:	6825      	ldr	r5, [r4, #0]
+ 47a:	3410      	adds	r4, #16
+ 47c:	601d      	str	r5, [r3, #0]
+ 47e:	001d      	movs	r5, r3
+ 480:	3310      	adds	r3, #16
+ 482:	42bd      	cmp	r5, r7
+ 484:	d1f2      	bne.n	46c <memcpy+0x24>
+ 486:	4665      	mov	r5, ip
+ 488:	230f      	movs	r3, #15
+ 48a:	240c      	movs	r4, #12
+ 48c:	3501      	adds	r5, #1
+ 48e:	012d      	lsls	r5, r5, #4
+ 490:	1949      	adds	r1, r1, r5
+ 492:	4013      	ands	r3, r2
+ 494:	1945      	adds	r5, r0, r5
+ 496:	4214      	tst	r4, r2
+ 498:	d01a      	beq.n	4d0 <memcpy+0x88>
+ 49a:	3b04      	subs	r3, #4
+ 49c:	089b      	lsrs	r3, r3, #2
+ 49e:	3301      	adds	r3, #1
+ 4a0:	009b      	lsls	r3, r3, #2
+ 4a2:	598c      	ldr	r4, [r1, r6]
+ 4a4:	51ac      	str	r4, [r5, r6]
+ 4a6:	3604      	adds	r6, #4
+ 4a8:	429e      	cmp	r6, r3
+ 4aa:	d1fa      	bne.n	4a2 <memcpy+0x5a>
+ 4ac:	2303      	movs	r3, #3
+ 4ae:	19ad      	adds	r5, r5, r6
+ 4b0:	1989      	adds	r1, r1, r6
+ 4b2:	401a      	ands	r2, r3
+ 4b4:	1e56      	subs	r6, r2, #1
+ 4b6:	2a00      	cmp	r2, #0
+ 4b8:	d006      	beq.n	4c8 <memcpy+0x80>
+ 4ba:	2300      	movs	r3, #0
+ 4bc:	5ccc      	ldrb	r4, [r1, r3]
+ 4be:	001a      	movs	r2, r3
+ 4c0:	54ec      	strb	r4, [r5, r3]
+ 4c2:	3301      	adds	r3, #1
+ 4c4:	4296      	cmp	r6, r2
+ 4c6:	d1f9      	bne.n	4bc <memcpy+0x74>
+ 4c8:	bdf0      	pop	{r4, r5, r6, r7, pc}
+ 4ca:	0005      	movs	r5, r0
+ 4cc:	1e56      	subs	r6, r2, #1
+ 4ce:	e7f4      	b.n	4ba <memcpy+0x72>
+ 4d0:	001a      	movs	r2, r3
+ 4d2:	e7ef      	b.n	4b4 <memcpy+0x6c>
+
+000004d4 <_init>:
+ 4d4:	b5f8      	push	{r3, r4, r5, r6, r7, lr}
+ 4d6:	46c0      	nop			@ (mov r8, r8)
+ 4d8:	bcf8      	pop	{r3, r4, r5, r6, r7}
+ 4da:	bc08      	pop	{r3}
+ 4dc:	469e      	mov	lr, r3
+ 4de:	4770      	bx	lr
+
+000004e0 <__frame_dummy_init_array_entry>:
+ 4e0:	0131 0000                                   1...
+
+000004e4 <_fini>:
+ 4e4:	b5f8      	push	{r3, r4, r5, r6, r7, lr}
+ 4e6:	46c0      	nop			@ (mov r8, r8)
+ 4e8:	bcf8      	pop	{r3, r4, r5, r6, r7}
+ 4ea:	bc08      	pop	{r3}
+ 4ec:	469e      	mov	lr, r3
+ 4ee:	4770      	bx	lr
+
+000004f0 <__do_global_dtors_aux_fini_array_entry>:
+ 4f0:	0105 0000                                   ....
