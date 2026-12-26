@@ -13,6 +13,6 @@ int main(void)
     while (1)
     {
         gpio_toggle_pin_level(LED_PIN);
-        delay_ms(500);
+        delay_ms(300);
     }
 }   
